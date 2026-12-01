@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V S Commodities</title>
+<meta name="description" content="V S Commodities, Chikmagalur. Procurement, processing and export of green coffee from farmers in Karnataka, Kerala and Tamil Nadu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: an export house in six pages. A forest-green hero with drifting green beans and a
+   jute bag tag carries the boldness; inner pages are ruled consignment sheets on green-bean paper. */
+:root{
+  --bg:#ecefe3;
+  --surface:#f6f8f0;
+  --ink:#16241b;
+  --muted:#55645a;
+  --rule:#c9d1c0;
+  --accent:#1e5a3b;
+  --accent-ink:#f3f7ee;
+  --jute:#c8a973;
+  --jute-deep:#a98950;
+  --jute-ink:#2a2114;
+  --forest:#123524;
+  --forest-2:#0c2718;
+  --forest-ink:#eef3e4;
+  --forest-muted:#a9bda9;
+  --leaf:#8fd0a6;
+  --display:"Big Shoulders Display","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --stencil:"Stardos Stencil","Courier New",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1712;--surface:#16211a;--ink:#e5eadd;--muted:#9baba0;--rule:#2b3a30;
+    --accent:#86c9a0;--accent-ink:#0f1712;--jute:#b99a66;--jute-deep:#8f744a;--jute-ink:#1d170d;
+    --forest:#0b2217;--forest-2:#07170f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1712;--surface:#16211a;--ink:#e5eadd;--muted:#9baba0;--rule:#2b3a30;
+  --accent:#86c9a0;--accent-ink:#0f1712;--jute:#b99a66;--jute-deep:#8f744a;--jute-ink:#1d170d;
+  --forest:#0b2217;--forest-2:#07170f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;border-radius:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:clamp(2.2rem,5.4vw,3.8rem);font-weight:800}
+h3{font-size:1.5rem;font-weight:700;line-height:1.1}
+p{margin:0;max-width:65ch}
+.num{font-variant-numeric:tabular-nums}
+.tag{font-size:.84rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.stack{display:flex;flex-direction:column;gap:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px}
+
+/* header */
+header.site{background:var(--forest);color:var(--forest-ink);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.1)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 28px;padding-top:13px;padding-bottom:13px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:.06em;text-transform:uppercase;color:var(--forest-ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px;flex:0 0 auto}
+.brand span{color:var(--leaf)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{color:var(--forest-ink);text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:5px 0;border-bottom:2px solid transparent;opacity:.82;transition:opacity .2s,border-color .2s}
+nav a:hover{opacity:1}
+nav a[aria-current="page"]{opacity:1;border-bottom-color:var(--leaf)}
+
+/* views */
+.view{display:none}
+.view.on{display:block;animation:viewin .45s ease both}
+@keyframes viewin{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* hero (one fixed visual world in both themes) */
+.hero{position:relative;background:radial-gradient(120% 90% at 85% 10%,#1d5a3b 0%,var(--forest) 45%,var(--forest-2) 100%);color:var(--forest-ink);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:84px}
+.hero .tag{color:var(--leaf);margin-bottom:18px}
+h1{font-size:clamp(3.1rem,8.6vw,6.4rem);font-weight:900;line-height:.9}
+h1 em{font-style:normal;color:var(--leaf)}
+.hero p.lede{margin-top:26px;font-size:1.16rem;color:var(--forest-muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:13px 22px;font-weight:700;font-size:.94rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:2px solid var(--leaf);border-radius:2px;background:none;transition:transform .15s,background .2s,color .2s}
+.btn.solid{background:var(--leaf);color:#0c2718}
+.btn.ghost{color:var(--leaf)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{background:var(--leaf);color:#0c2718}
+
+/* jute bag tag */
+.bagwrap{perspective:900px}
+.bag{background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 5px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 5px),
+    linear-gradient(160deg,#cfb07a,#a98950);
+  color:#2a2114;font-family:var(--stencil);text-transform:uppercase;text-align:center;
+  padding:40px 26px 36px;border-radius:6px;position:relative;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);
+  transform:rotate(2.5deg);transition:transform .25s ease;will-change:transform}
+.bag::before,.bag::after{content:"";position:absolute;left:14px;right:14px;height:0;border-top:3px dashed rgba(42,33,20,.45)}
+.bag::before{top:12px}.bag::after{bottom:12px}
+.bag .small{font-size:.95rem;letter-spacing:.2em}
+.bag .big{font-size:clamp(2.8rem,7vw,4.6rem);font-weight:700;line-height:1;margin:14px 0 6px;letter-spacing:.06em}
+.bag .mid{font-size:1.35rem;letter-spacing:.12em;line-height:1.25}
+.bag hr{border:0;border-top:3px solid #2a2114;opacity:.7;margin:18px auto;width:70%}
+.bag .codes{font-size:.92rem;letter-spacing:.1em;line-height:1.7}
+
+/* ticker */
+.ticker{background:var(--jute);color:var(--jute-ink);font-family:var(--stencil);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:1.05rem;overflow:hidden;white-space:nowrap;border-top:3px solid var(--jute-ink);border-bottom:3px solid var(--jute-ink)}
+.ticker div{display:inline-block;padding:11px 0;animation:tick 38s linear infinite}
+.ticker span{margin:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* stat strip */
+.strip{border-bottom:1px solid var(--rule);background:var(--surface)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:28px 20px 26px 0;border-right:1px solid var(--rule)}
+.stat + .stat{padding-left:20px}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1}
+.stat span{display:block;margin-top:8px;font-size:.9rem;color:var(--muted);line-height:1.4}
+
+section{padding:76px 0}
+.pagehead{background:var(--forest);color:var(--forest-ink);padding:60px 0 56px}
+.pagehead .tag{color:var(--leaf);margin-bottom:14px}
+.pagehead h2{font-size:clamp(2.6rem,6.6vw,4.8rem);font-weight:900;line-height:.93;max-width:16ch}
+.pagehead p{margin-top:20px;color:var(--forest-muted);font-size:1.1rem}
+
+/* home teasers */
+.teasers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.teaser{display:flex;flex-direction:column;gap:10px;padding:24px 22px 22px;background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--accent);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.teaser:hover{transform:translateY(-5px);box-shadow:0 18px 30px -22px rgba(0,0,0,.5)}
+.teaser .n{font-family:var(--stencil);font-weight:700;color:var(--accent);letter-spacing:.1em}
+.teaser p{color:var(--muted);font-size:.96rem;flex:1}
+.teaser .go{font-weight:700;font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.teaser .go::after{content:" \2192";display:inline-block;transition:transform .2s}
+.teaser:hover .go::after{transform:translateX(5px)}
+
+/* vision band */
+.vision{background:var(--accent);color:var(--accent-ink)}
+.vision .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 48px}
+.vision .tag{color:var(--accent-ink);opacity:.8;padding-top:18px}
+.vision ul{list-style:none;margin:0;padding:0}
+.vision li{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.08;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--accent-ink) 35%,transparent);text-wrap:balance}
+
+/* company */
+dl.facts{margin:0;border-top:2px solid var(--ink)}
+dl.facts div{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--rule)}
+dl.facts dt{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+dl.facts dd{margin:0;font-weight:500}
+.person{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);padding:26px 26px 28px}
+.person .role{font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.person p{margin-top:14px}
+.years{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:20px}
+.years b{display:block;font-family:var(--display);font-size:2.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.years span{font-size:.84rem;color:var(--muted)}
+
+/* journey */
+.journey{background:var(--surface);border:1px solid var(--rule);padding:30px 30px 28px}
+.track{position:relative;display:flex;justify-content:space-between;margin:6px 0 30px}
+.track::before{content:"";position:absolute;left:20px;right:20px;top:50%;height:4px;margin-top:-2px;background:var(--rule)}
+.track .fill{position:absolute;left:20px;top:50%;height:4px;margin-top:-2px;background:var(--accent);width:0;transition:width .45s ease}
+.node{position:relative;z-index:1;width:42px;height:42px;border-radius:50%;border:3px solid var(--rule);background:var(--surface);font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--muted);padding:0;transition:all .25s}
+.node.done{border-color:var(--accent);color:var(--accent)}
+.node.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:scale(1.18)}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:start;min-height:150px}
+.stage .big{font-family:var(--stencil);font-weight:700;font-size:clamp(3.6rem,9vw,6rem);line-height:.85;color:var(--accent)}
+.stage .phase{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.stage p{margin-top:10px;color:var(--muted)}
+.stage.swap > *{animation:viewin .35s ease both}
+.jbtns{display:flex;gap:10px;margin-top:20px}
+.jbtn{border:2px solid var(--ink);background:none;padding:9px 18px;font-weight:700;font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;border-radius:2px}
+.jbtn:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.jbtn:disabled{opacity:.35;cursor:default}
+
+/* origins */
+.origins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.origin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:26px;background:var(--forest);color:var(--forest-ink)}
+.origin svg{width:92px;height:92px;transition:transform .5s ease}
+.origin:hover svg{transform:rotate(-18deg) scale(1.08)}
+.origin .kind{font-family:var(--stencil);font-size:1.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf);line-height:1.1}
+.origin .where{font-weight:600;margin-top:6px}
+.origin p{color:var(--forest-muted);margin-top:6px;font-size:.96rem}
+
+.offer{background:var(--surface);border:1px solid var(--rule);padding:28px}
+.offer ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.offer li{padding-left:26px;position:relative}
+.offer li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:3px;background:var(--accent)}
+
+/* chart */
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:2px;overflow:hidden}
+.toggle button{border:0;background:none;padding:9px 16px;font-weight:700;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.charthead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:14px;align-items:center}
+.bar .yr{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
+.bar .t{display:flex;align-items:center;gap:12px;min-width:0}
+.bar i{display:block;height:34px;background:var(--accent);border-radius:1px;flex:0 0 auto;min-width:3px;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar:hover i{filter:brightness(1.2)}
+.bar em{font-style:normal;font-family:var(--display);font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.totals{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:34px;padding-top:22px;border-top:2px solid var(--ink)}
+.totals b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1}
+.totals span{font-size:.88rem;color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:44px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink)}
+tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+
+/* services */
+.free{display:inline-block;font-family:var(--stencil);font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--accent);color:var(--accent);padding:6px 12px;transform:rotate(-2deg)}
+.phone{max-width:360px;width:100%;margin:0 auto;background:var(--forest);border-radius:28px;padding:14px;box-shadow:0 30px 50px -28px rgba(0,0,0,.6)}
+.screen{background:var(--bg);border-radius:18px;overflow:hidden}
+.chathead{background:var(--accent);color:var(--accent-ink);padding:14px 16px;display:flex;align-items:center;gap:12px}
+.chathead .av{width:38px;height:38px;border-radius:50%;background:var(--jute);color:var(--jute-ink);display:grid;place-items:center;font-family:var(--stencil);font-weight:700;font-size:.8rem;flex:0 0 auto}
+.chathead b{display:block;line-height:1.2}
+.chathead small{opacity:.8;font-size:.78rem}
+.msgs{padding:16px 14px 20px;display:flex;flex-direction:column;gap:10px;min-height:250px}
+.msg{background:var(--surface);border:1px solid var(--rule);border-radius:4px 14px 14px 14px;padding:10px 13px;font-size:.92rem;max-width:88%;line-height:1.45}
+.msg b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.msgs.swap .msg{animation:viewin .4s ease both}
+.msgs.swap .msg:nth-child(2){animation-delay:.12s}
+.msgs.swap .msg:nth-child(3){animation-delay:.24s}
+.caption{text-align:center;font-size:.8rem;color:var(--muted);margin-top:12px}
+
+/* contact */
+.desks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.desk{background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--accent);padding:24px 22px;display:flex;flex-direction:column;gap:4px}
+.desk h3{margin-bottom:10px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--rule)}
+.line a{font-weight:600;font-size:1.04rem;text-decoration:none;color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.line a:hover{color:var(--accent);text-decoration:underline}
+.copy{flex:0 0 auto;border:1px solid var(--rule);background:none;border-radius:2px;padding:4px 10px;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+address{font-style:normal;font-size:1.1rem;line-height:1.7}
+.addr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;margin-top:44px;padding-top:36px;border-top:2px solid var(--ink)}
+
+footer{background:var(--forest-2);color:var(--forest-muted);padding:34px 0 44px;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
+footer a{color:var(--forest-ink)}
+
+@media (prefers-reduced-motion:reduce){
+  .view.on,.stage.swap > *,.msgs.swap .msg{animation:none}
+  .ticker div{animation:none}
+  .bar i,.track .fill,.bag,.teaser,.btn{transition:none}
+}
+@media (max-width:900px){
+  .hero .wrap,.cols,.vision .grid,.addr{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{padding-top:44px;padding-bottom:56px}
+  .teasers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .desks{grid-template-columns:minmax(0,1fr)}
+  .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3){padding-left:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  section{padding:54px 0}
+  header.site{position:static}
+  .vision .tag{padding-top:0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .origins,.teasers{grid-template-columns:minmax(0,1fr)}
+  dl.facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+  nav{gap:2px 16px}
+  .journey{padding:22px 16px}
+  .node{width:32px;height:32px;font-size:.95rem;border-width:2px}
+  .track::before,.track .fill{left:14px}
+  .track::before{right:14px}
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .bar{grid-template-columns:4.6rem minmax(0,1fr);gap:8px}
+  .bar em{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="12" transform="rotate(-35 20 20)" fill="#8fd0a6"/><path d="M8 28 C16 22 22 20 32 12" stroke="#123524" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      V S <span>Commodities</span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#company" data-nav="company">Company</a>
+      <a href="#business" data-nav="business">Business</a>
+      <a href="#track-record" data-nav="track-record">Track record</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="view on" data-view="home">
+  <div class="hero">
+    <canvas id="beans" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <div class="tag">Chikmagalur, Karnataka, India</div>
+        <h1>Green coffee, from the farm gate <em>to the ship.</em></h1>
+        <p class="lede">V S Commodities procures, processes and exports green coffee seeds from farmers in Karnataka, Kerala and Tamil Nadu, through dependable sourcing partners and curing works that process to international standards.</p>
+        <div class="cta">
+          <a class="btn solid" href="#contact">Talk to the trade desk</a>
+          <a class="btn ghost" href="#business">How we work</a>
+        </div>
+      </div>
+      <div class="bagwrap">
+        <div class="bag" id="bag" role="img" aria-label="Export bag mark: V S Commodities, green coffee, Arabica and Robusta, produce of India, Chikmagalur">
+          <div class="small">Produce of India</div>
+          <div class="big">VSC</div>
+          <div class="mid">Green Coffee</div>
+          <hr>
+          <div class="mid">Arabica &middot; Robusta</div>
+          <hr>
+          <div class="codes">V S Commodities<br>Chikmagalur 577 102<br>IEC BAXPS7374F</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+  <div class="strip">
+    <div class="wrap">
+      <div class="stat"><b class="num">25,615 MT</b><span>green coffee exports handled by our promoter</span></div>
+      <div class="stat"><b class="num">$42.64M</b><span>export value handled, in US dollars</span></div>
+      <div class="stat"><b class="num">1997</b><span>the year our promoter began exporting green coffee</span></div>
+      <div class="stat"><b class="num">3 states</b><span>Karnataka, Kerala and Tamil Nadu</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="tag" style="margin-bottom:14px">What we do</div>
+      <h2 style="max-width:18ch">Procurement, processing and export, under one roof.</h2>
+      <div class="teasers">
+        <a class="teaser" href="#company"><span class="n">01</span><h3>Company</h3><p>A Chikmagalur proprietorship led by Sritharan Dhanaseelan, with 33 years in coffee.</p><span class="go">Meet the firm</span></a>
+        <a class="teaser" href="#business"><span class="n">02</span><h3>Business</h3><p>Seven checked steps take raw coffee from the farmer to a packed, documented shipment.</p><span class="go">Follow the coffee</span></a>
+        <a class="teaser" href="#track-record"><span class="n">03</span><h3>Track record</h3><p>25,615 MT of green coffee exports handled by our promoter since 1997.</p><span class="go">See the numbers</span></a>
+        <a class="teaser" href="#services"><span class="n">04</span><h3>Services</h3><p>Free weekly commentary on coffee futures for India's traders and roasters.</p><span class="go">Read about the clubs</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vision">
+    <div class="wrap">
+      <div class="grid">
+        <div class="tag">Vision</div>
+        <ul>
+          <li>To be a good, consistent, reliable exporter from India.</li>
+          <li>To become the most dependable source for Indian coffee.</li>
+          <li>To create a brand image for the coffee among global buyers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COMPANY -->
+<div class="view" data-view="company">
+  <div class="pagehead"><div class="wrap">
+    <div class="tag">Company</div>
+    <h2>A coffee house built on knowing the growing country.</h2>
+    <p>Established in 2022 in Chikmagalur, on a promoter's record in green coffee exports that goes back to 1997.</p>
+  </div></div>
+  <section>
+    <div class="wrap cols">
+      <div class="stack">
+        <p>V S Commodities (VSC) is engaged in the procurement, processing and export of green coffee seeds from farmers in Karnataka, Kerala and Tamil Nadu.</p>
+        <p>We have good domain knowledge of the coffee procurement zones and dependable sourcing partners across all three states.</p>
+        <p>VSC has agreements with coffee processing factories in Karnataka and Kerala to process our coffee to international standards.</p>
+        <div class="person">
+          <div class="role">Proprietor</div>
+          <h3>Sritharan Dhanaseelan</h3>
+          <p>A mechanical engineer. Sritharan has spent his career in business, most of it sourcing, processing and marketing coffee from farmers in Karnataka, Kerala and Tamil Nadu.</p>
+          <div class="years">
+            <div><b class="num">46</b><span>years in business</span></div>
+            <div><b class="num">33</b><span>years in coffee</span></div>
+          </div>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Business</dt><dd>Procurement, processing and export of green coffee seeds</dd></div>
+        <div><dt>Established</dt><dd class="num">2022</dd></div>
+        <div><dt>Type of firm</dt><dd>Proprietorship</dd></div>
+        <div><dt>Proprietor</dt><dd>Sritharan Dhanaseelan</dd></div>
+        <div><dt>Place of business</dt><dd>Chikmagalur, Karnataka</dd></div>
+        <div><dt>Office</dt><dd>112, MIG, II Phase, III Stage, Housing Board Colony, Jyothinagar Post, Chikmagalur, Karnataka &ndash; 577 102</dd></div>
+        <div><dt>GSTIN</dt><dd class="num">29 BAXPS7374F1ZO</dd></div>
+        <div><dt>IEC No.</dt><dd class="num">BAXPS7374F</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="vision">
+    <div class="wrap">
+      <div class="grid">
+        <div class="tag">Vision</div>
+        <ul>
+          <li>To be a good, consistent, reliable exporter from India.</li>
+          <li>To become the most dependable source for Indian coffee.</li>
+          <li>To create a brand image for the coffee among global buyers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BUSINESS -->
+<div class="view" data-view="business">
+  <div class="pagehead"><div class="wrap">
+    <div class="tag">Business</div>
+    <h2>Checked at every hand-over.</h2>
+    <p>Follow a lot of coffee from the farmer to the truck. Use the numbered stops, the buttons, or your arrow keys.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="journey" id="journey" tabindex="0" aria-label="The seven steps from farm to shipment">
+        <div class="track" id="track"><span class="fill" id="fill"></span></div>
+        <div class="stage" id="stage" aria-live="polite">
+          <div class="big num" id="stnum">01</div>
+          <div><div class="phase" id="stphase"></div><h3 id="sttitle"></h3><p id="sttext"></p></div>
+        </div>
+        <div class="jbtns">
+          <button class="jbtn" id="prev" type="button">Previous</button>
+          <button class="jbtn" id="next" type="button">Next step</button>
+        </div>
+      </div>
+
+      <div class="origins">
+        <div class="origin">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="44" ry="29" fill="#a9c392"/><path d="M8 50 C30 34 40 66 50 50 S72 34 92 50" stroke="#123524" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+          <div>
+            <div class="kind">Arabica</div>
+            <div class="where">Procured in Chikmagalur District</div>
+            <p>Processing and warehousing arrangements in place.</p>
+          </div>
+        </div>
+        <div class="origin">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="38" ry="33" fill="#c3b98a"/><path d="M14 50 L86 50" stroke="#123524" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+          <div>
+            <div class="kind">Robusta</div>
+            <div class="where">Procured in Coorg District</div>
+            <p>Processing and warehousing arrangements in place.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cols" style="margin-top:28px">
+        <div class="offer">
+          <h3>Our offer to buyers</h3>
+          <ul>
+            <li>Consistent quality and supply of coffee</li>
+            <li>Timely supply</li>
+            <li>Clear delivery and shipment schedule</li>
+            <li>Ethical business experience</li>
+          </ul>
+        </div>
+        <div class="offer">
+          <h3>Our offer to suppliers</h3>
+          <ul>
+            <li>Fair assessment of quality and quantity</li>
+            <li>Fair pricing and settlement for the supplies</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TRACK RECORD -->
+<div class="view" data-view="track-record">
+  <div class="pagehead"><div class="wrap">
+    <div class="tag">Past performance</div>
+    <h2>In green coffee exports since 1997.</h2>
+    <p>The coffee exports handled by our promoter, achieved through fair business practices and dedicated service to the buyer.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="charthead">
+        <h3 id="charttitle">Quantity exported, MT</h3>
+        <div class="toggle" role="group" aria-label="Chart measure">
+          <button type="button" id="bq" aria-pressed="true">Quantity</button>
+          <button type="button" id="bv" aria-pressed="false">Value</button>
+        </div>
+      </div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <div class="totals">
+        <div><b class="num">25,615 MT</b><span>total quantity</span></div>
+        <div><b class="num">USD 42.64 million</b><span>total value</span></div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">Year</th><th scope="col">Quantity (MT)</th><th scope="col">Value (million USD)</th></tr></thead>
+          <tbody>
+            <tr><td>1997&ndash;1998</td><td>2,543</td><td>5.89</td></tr>
+            <tr><td>1998&ndash;1999</td><td>8,529</td><td>15.47</td></tr>
+            <tr><td>1999&ndash;2000</td><td>9,817</td><td>13.18</td></tr>
+            <tr><td>2005&ndash;2006</td><td>1,891</td><td>2.99</td></tr>
+            <tr><td>2016</td><td>2,300</td><td>4.02</td></tr>
+            <tr><td>2017</td><td>535</td><td>1.09</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td>25,615</td><td>42.64</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SERVICES -->
+<div class="view" data-view="services">
+  <div class="pagehead"><div class="wrap">
+    <div class="tag">Services</div>
+    <h2>Weekly coffee futures commentary, free.</h2>
+    <p>For coffee traders and coffee roasters in India, since 2024.</p>
+  </div></div>
+  <section>
+    <div class="wrap cols" style="align-items:center">
+      <div class="stack">
+        <p>V S Commodities serves the coffee industry by publishing commentary on the LIFFE Coffee Futures market and the ICE Coffee Futures market, for the benefit of coffee traders and coffee roasters in India.</p>
+        <p>We run two WhatsApp groups, the VSC Traders Club and the VSC Roasters Club. Indian traders and roasters interested in our market views have joined the respective clubs.</p>
+        <p>Each week we publish a report in both groups with our market views and trade recommendations, written separately for traders and for roasters.</p>
+        <div><span class="free">Free of cost</span></div>
+        <p>The service is offered free for the benefit of industry participants. To ask about joining, <a href="#contact">contact the trade desk</a>.</p>
+      </div>
+      <div>
+        <div style="text-align:center;margin-bottom:18px">
+          <div class="toggle" role="group" aria-label="Choose a club">
+            <button type="button" id="ct" aria-pressed="true">Traders Club</button>
+            <button type="button" id="cr" aria-pressed="false">Roasters Club</button>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="chathead"><div class="av">VSC</div><div><b id="clubname">VSC Traders Club</b><small id="clubfor">For Indian coffee traders</small></div></div>
+            <div class="msgs" id="msgs">
+              <div class="msg"><b>Weekly report</b>Our view on the LIFFE Coffee Futures market this week.</div>
+              <div class="msg"><b>Weekly report</b>Our view on the ICE Coffee Futures market this week.</div>
+              <div class="msg"><b>Trade recommendations</b><span id="recfor">Written for traders, separately from the other club.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="caption">Illustration of the weekly report format</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" data-view="contact">
+  <div class="pagehead"><div class="wrap">
+    <div class="tag">Contact us</div>
+    <h2>Buying or supplying coffee? Call the right desk.</h2>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="desks">
+        <div class="desk">
+          <div class="tag">Trade</div>
+          <h3>Trade desk</h3>
+          <div class="line"><a class="num" href="tel:+917259552136">+91 72595 52136</a><button class="copy" type="button" data-copy="+91 72595 52136">Copy</button></div>
+          <div class="line"><a href="mailto:coffee.vsc@gmail.com">coffee.vsc@gmail.com</a><button class="copy" type="button" data-copy="coffee.vsc@gmail.com">Copy</button></div>
+        </div>
+        <div class="desk">
+          <div class="tag">Logistics</div>
+          <h3>Logistics desk</h3>
+          <div class="line"><a class="num" href="tel:+917411952527">+91 74119 52527</a><button class="copy" type="button" data-copy="+91 74119 52527">Copy</button></div>
+        </div>
+        <div class="desk">
+          <div class="tag">Office</div>
+          <h3>Office</h3>
+          <div class="line"><a class="num" href="tel:+919606875979">+91 96068 75979</a><button class="copy" type="button" data-copy="+91 96068 75979">Copy</button></div>
+          <div class="line"><a href="mailto:vsc.ckm@gmail.com">vsc.ckm@gmail.com</a><button class="copy" type="button" data-copy="vsc.ckm@gmail.com">Copy</button></div>
+        </div>
+      </div>
+      <div class="addr">
+        <div>
+          <div class="tag" style="margin-bottom:12px">Visit or write</div>
+          <address>
+            V S Commodities<br>
+            112, MIG, II Phase, III Stage,<br>
+            Housing Board Colony,<br>
+            Jyothinagar Post, Chikmagalur<br>
+            Karnataka &ndash; 577 102
+          </address>
+        </div>
+        <dl class="facts">
+          <div><dt>GSTIN</dt><dd class="num">29 BAXPS7374F1ZO</dd></div>
+          <div><dt>IEC No.</dt><dd class="num">BAXPS7374F</dd></div>
+          <div><dt>Proprietor</dt><dd>Sritharan Dhanaseelan</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 V S Commodities, Chikmagalur, Karnataka</span>
+    <span>Trade <a class="num" href="tel:+917259552136">+91 72595 52136</a> &middot; <a href="mailto:coffee.vsc@gmail.com">coffee.vsc@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text != null) n.textContent = text;
+    return n;
+  }
+  function replay(node){ node.classList.remove('swap'); void node.offsetWidth; node.classList.add('swap'); }
+
+  /* ---------- pages ---------- */
+  var views = {};
+  document.querySelectorAll('[data-view]').forEach(function(v){ views[v.dataset.view] = v; });
+  var current = 'home';
+  function route(scroll){
+    var name = (location.hash || '').replace('#','');
+    if(!views[name]) name = 'home';
+    current = name;
+    Object.keys(views).forEach(function(k){ views[k].classList.toggle('on', k === name); });
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      if(a.dataset.nav === name) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    if(scroll) window.scrollTo(0,0);
+    if(name === 'track-record') drawBars();
+    if(name === 'business') go(si);
+    if(name === 'home') startBeans(); else stopBeans();
+  }
+  window.addEventListener('hashchange', function(){ route(true); });
+
+  /* ---------- ticker ---------- */
+  var words = ['Produce of India','Arabica','Robusta','Chikmagalur','Coorg','Kushalnagar','Karnataka','Kerala','Tamil Nadu','Green coffee'];
+  var tick = $('tick');
+  for(var pass=0; pass<2; pass++){
+    words.forEach(function(w){ tick.appendChild(el('span','',w)); tick.appendChild(el('span','','•')); });
+  }
+
+  /* ---------- drifting green beans ---------- */
+  var cv = $('beans'), ctx = cv.getContext('2d'), beans = [], raf = 0, W = 0, H = 0;
+  var tones = ['#9fb58a','#b7c79f','#86a077','#c9d3b0','#a8b98c'];
+  function size(){
+    var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W*d); cv.height = Math.round(H*d);
+    ctx.setTransform(d,0,0,d,0,0);
+    var n = Math.max(14, Math.min(60, Math.round(W*H/15000)));
+    beans = [];
+    for(var i=0;i<n;i++) beans.push({
+      x:Math.random()*W, y:Math.random()*H, s:7+Math.random()*13, r:Math.random()*6.28,
+      vy:.12+Math.random()*.32, vx:(Math.random()-.5)*.16, vr:(Math.random()-.5)*.006,
+      c:tones[i%tones.length], a:.14+Math.random()*.3
+    });
+  }
+  function paint(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<beans.length;i++){
+      var b = beans[i];
+      ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.r); ctx.globalAlpha = b.a;
+      ctx.fillStyle = b.c; ctx.beginPath(); ctx.ellipse(0,0,b.s,b.s*.66,0,0,6.2832); ctx.fill();
+      ctx.strokeStyle = '#0c2718'; ctx.lineWidth = Math.max(1,b.s*.13); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-b.s*.78,0); ctx.bezierCurveTo(-b.s*.3,-b.s*.28,b.s*.3,b.s*.28,b.s*.78,0); ctx.stroke();
+      ctx.restore();
+    }
+  }
+  function step(){
+    for(var i=0;i<beans.length;i++){
+      var b = beans[i]; b.y += b.vy; b.x += b.vx; b.r += b.vr;
+      if(b.y - b.s > H){ b.y = -b.s; b.x = Math.random()*W; }
+      if(b.x < -30) b.x = W+30; if(b.x > W+30) b.x = -30;
+    }
+    paint(); raf = requestAnimationFrame(step);
+  }
+  function startBeans(){
+    if(!beans.length || !W){ size(); }
+    paint();
+    if(reduce || raf) return;
+    raf = requestAnimationFrame(step);
+  }
+  function stopBeans(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){
+    if(current==='home'){ size(); paint(); }
+    if(current==='business') go(si);
+  }, 150); });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) stopBeans(); else if(current==='home') startBeans(); });
+
+  /* ---------- bag tag tilt ---------- */
+  var bag = $('bag');
+  if(!reduce && bag){
+    bag.parentNode.addEventListener('pointermove', function(e){
+      var r = bag.getBoundingClientRect();
+      var x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      bag.style.transform = 'rotateY('+(x*14)+'deg) rotateX('+(-y*12)+'deg)';
+    });
+    bag.parentNode.addEventListener('pointerleave', function(){ bag.style.transform = ''; });
+  }
+
+  /* ---------- journey ---------- */
+  var steps = [
+    ['Procurement','Collection from farmers','Our aggregators and traders move raw coffee from the farmers to the designated processing facility.'],
+    ['Procurement','Evaluation at the mill','Each lot is evaluated for quality and quantity before it is accepted into stock.'],
+    ['Procurement','Warehousing by quality','Once evaluated, the raw coffee is stocked and stored in the warehouse, quality wise.'],
+    ['Processing','Curing to international standards','The coffee is processed at our designated coffee curing works in Kushalnagar and Chikmagalur.'],
+    ['Processing','Verification after bulking','Quality is verified again once the processed coffee is bulked, against the requirements of the buyer.'],
+    ['Processing','Packing and loading','Coffee that meets the requirement is packed and loaded on to the trucks.'],
+    ['Processing','Records and reference sample','Records and pictures of the evaluation and packing are stored in our office and shared with the buyer. A sample of the shipment is kept for future reference.']
+  ];
+  var si = 0, track = $('track'), stage = $('stage'), fill = $('fill'), nodes = [];
+  steps.forEach(function(s,i){
+    var b = el('button','node',String(i+1));
+    b.type = 'button';
+    b.setAttribute('aria-label','Step '+(i+1)+': '+s[1]);
+    b.addEventListener('click', function(){ go(i, true); });
+    track.appendChild(b); nodes.push(b);
+  });
+  function go(i, animate){
+    si = Math.max(0, Math.min(steps.length-1, i));
+    var s = steps[si];
+    nodes.forEach(function(n,k){ n.classList.toggle('on',k===si); n.classList.toggle('done',k<si); });
+    fill.style.width = (nodes[si].offsetLeft - nodes[0].offsetLeft) + 'px';
+    $('stnum').textContent = '0'+(si+1);
+    $('stphase').textContent = s[0]+' · step '+(si+1)+' of '+steps.length;
+    $('sttitle').textContent = s[1];
+    $('sttext').textContent = s[2];
+    if(animate) replay(stage);
+    $('prev').disabled = si===0; $('next').disabled = si===steps.length-1;
+  }
+  $('prev').addEventListener('click', function(){ go(si-1, true); });
+  $('next').addEventListener('click', function(){ go(si+1, true); });
+  $('journey').addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'){ go(si+1, true); e.preventDefault(); }
+    if(e.key==='ArrowLeft'){ go(si-1, true); e.preventDefault(); }
+  });
+
+  /* ---------- chart ---------- */
+  var data = [['1997–98',2543,5.89],['1998–99',8529,15.47],['1999–00',9817,13.18],['2005–06',1891,2.99],['2016',2300,4.02],['2017',535,1.09]];
+  var mode = 1, bars = $('bars');
+  data.forEach(function(d){
+    var row = el('div','bar'), t = el('span','t');
+    row.appendChild(el('span','yr',d[0]));
+    t.appendChild(el('i')); t.appendChild(el('em'));
+    row.appendChild(t); bars.appendChild(row);
+  });
+  function drawBars(){
+    var max = Math.max.apply(null, data.map(function(d){ return d[mode]; }));
+    $('charttitle').textContent = mode===1 ? 'Quantity exported, MT' : 'Export value, million USD';
+    Array.prototype.forEach.call(bars.children, function(row,i){
+      var v = data[i][mode];
+      row.querySelector('em').textContent = mode===1 ? v.toLocaleString('en-US') : '$'+v.toFixed(2)+'M';
+      var bar = row.querySelector('i');
+      if(!reduce){ bar.style.width = '0'; void bar.offsetWidth; }
+      bar.style.width = (v/max*78)+'%';
+    });
+    $('bq').setAttribute('aria-pressed', mode===1); $('bv').setAttribute('aria-pressed', mode===2);
+  }
+  $('bq').addEventListener('click', function(){ mode=1; drawBars(); });
+  $('bv').addEventListener('click', function(){ mode=2; drawBars(); });
+
+  /* ---------- clubs ---------- */
+  var clubs = {
+    t:['VSC Traders Club','For Indian coffee traders','traders'],
+    r:['VSC Roasters Club','For Indian coffee roasters','roasters']
+  };
+  function club(k){
+    var c = clubs[k];
+    $('clubname').textContent = c[0]; $('clubfor').textContent = c[1];
+    $('recfor').textContent = 'Written for '+c[2]+', separately from the other club.';
+    replay($('msgs'));
+    $('ct').setAttribute('aria-pressed', k==='t'); $('cr').setAttribute('aria-pressed', k==='r');
+  }
+  $('ct').addEventListener('click', function(){ club('t'); });
+  $('cr').addEventListener('click', function(){ club('r'); });
+
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var done = function(t){ b.textContent = t; setTimeout(function(){ b.textContent = 'Copy'; }, 1600); };
+      try{
+        navigator.clipboard.writeText(b.dataset.copy).then(function(){ done('Copied'); }, function(){ done('Select it'); });
+      }catch(e){ done('Select it'); }
+    });
+  });
+
+  drawBars(); route(false); go(0);
+})();
+</script>
+</body>
+</html>
