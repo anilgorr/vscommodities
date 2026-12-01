@@ -6,6 +6,10 @@
 <title>V S Commodities</title>
 <meta name="description" content="V S Commodities, Chikmagalur. Procurement, processing and export of green coffee from farmers in Karnataka, Kerala and Tamil Nadu.">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#123524">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&display=swap" rel="stylesheet">
@@ -66,8 +70,13 @@ p{margin:0;max-width:65ch}
 header.site{background:var(--forest);color:var(--forest-ink);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.1)}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 28px;padding-top:13px;padding-bottom:13px}
 .brand{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:.06em;text-transform:uppercase;color:var(--forest-ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand svg{width:34px;height:34px;flex:0 0 auto}
-.brand span{color:var(--leaf)}
+.brand svg{width:44px;height:44px;flex:0 0 auto}
+.brand .bt{display:flex;flex-direction:column;gap:5px;line-height:1}
+.brand small{font-family:var(--body);font-weight:600;font-size:.62rem;letter-spacing:.2em;color:var(--forest-muted);white-space:nowrap}
+.brand.foot{font-size:1.9rem}
+.brand.foot svg{width:58px;height:58px}
+.brand.foot small{font-size:.74rem}
+.brand b span{color:var(--leaf)}
 nav{display:flex;flex-wrap:wrap;gap:4px 22px}
 nav a{color:var(--forest-ink);text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:5px 0;border-bottom:2px solid transparent;opacity:.82;transition:opacity .2s,border-color .2s}
 nav a:hover{opacity:1}
@@ -310,7 +319,7 @@ footer a{color:var(--forest-ink)}
   <div class="wrap">
     <a class="brand" href="#home">
       <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 110 C32 102 14 76 18 44 C44 52 59 76 60 110Z" fill="#8fd0a6"/><path d="M60 110 C88 102 106 76 102 44 C76 52 61 76 60 110Z" fill="#8fd0a6"/><g transform="rotate(18 60 38)"><ellipse cx="60" cy="38" rx="19" ry="27" fill="#cfb07a"/><path d="M60 14 C47 26 73 50 60 62" fill="none" stroke="#123524" stroke-width="5" stroke-linecap="round"/></g></svg>
-      V S <span>Commodities</span>
+      <span class="bt"><b style="font-weight:800;color:var(--forest-ink)">V S <span>Commodities</span></b><small>Consistent quality. Shipped on time.</small></span>
     </a>
     <nav aria-label="Pages">
       <a href="#home" data-nav="home">Home</a>
@@ -649,6 +658,9 @@ footer a{color:var(--forest-ink)}
 </main>
 
 <footer>
+  <div class="wrap" style="margin-bottom:26px">
+    <a class="brand foot" href="#home"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 110 C32 102 14 76 18 44 C44 52 59 76 60 110Z" fill="#8fd0a6"/><path d="M60 110 C88 102 106 76 102 44 C76 52 61 76 60 110Z" fill="#8fd0a6"/><g transform="rotate(18 60 38)"><ellipse cx="60" cy="38" rx="19" ry="27" fill="#cfb07a"/><path d="M60 14 C47 26 73 50 60 62" fill="none" stroke="#123524" stroke-width="5" stroke-linecap="round"/></g></svg><span class="bt"><b style="font-weight:800;color:var(--forest-ink)">V S <span>Commodities</span></b><small>Consistent quality. Shipped on time.</small></span></a>
+  </div>
   <div class="wrap">
     <span>&copy; 2026 V S Commodities, Chikmagalur, Karnataka</span>
     <span>Trade: India <a class="num" href="tel:+917259552136">+91 72595 52136</a> &middot; Dubai <a class="num" href="tel:+971568056934">+971 56 805 6934</a> &middot; <a href="mailto:coffee.vsc@gmail.com">coffee.vsc@gmail.com</a></span>
