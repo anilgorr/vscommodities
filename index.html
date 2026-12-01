@@ -78,7 +78,7 @@ nav a[aria-current="page"]{opacity:1;border-bottom-color:var(--leaf)}
 @keyframes viewin{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* hero (one fixed visual world in both themes) */
-.hero{position:relative;background:radial-gradient(120% 90% at 85% 10%,#1d5a3b 0%,var(--forest) 45%,var(--forest-2) 100%);color:var(--forest-ink);overflow:hidden}
+.hero{position:relative;background:linear-gradient(100deg,rgba(7,23,15,.95) 0%,rgba(12,39,24,.84) 42%,rgba(12,39,24,.5) 100%),url('https://images.unsplash.com/photo-1571244007059-888ae90b5d85?auto=format&fit=crop&q=70&w=2000') center/cover no-repeat,var(--forest);color:var(--forest-ink);overflow:hidden}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:84px}
 .hero .tag{color:var(--leaf);margin-bottom:18px}
@@ -126,6 +126,21 @@ h1 em{font-style:normal;color:var(--leaf)}
 
 section{padding:76px 0}
 .pagehead{background:var(--forest);color:var(--forest-ink);padding:60px 0 56px}
+.pagehead.photo{background:linear-gradient(100deg,rgba(7,23,15,.95) 0%,rgba(12,39,24,.86) 50%,rgba(12,39,24,.55) 100%),var(--img) center/cover no-repeat,var(--forest);padding:84px 0 76px}
+.gallery{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.gallery figure{margin:0;position:relative;background:var(--forest);height:420px;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;background:linear-gradient(transparent,rgba(7,23,15,.88));color:var(--forest-ink)}
+.gallery figcaption b{display:block;font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.gallery figcaption span{font-size:.9rem;color:var(--forest-muted)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--forest);color:var(--forest-ink);margin-top:28px}
+.split .pic{min-height:320px;background:var(--forest-2);overflow:hidden}
+.split .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.split .txt{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.split .txt .tag{color:var(--leaf)}
+.split .txt p{color:var(--forest-muted)}
+.credits{font-size:.8rem;opacity:.75}
 .pagehead .tag{color:var(--leaf);margin-bottom:14px}
 .pagehead h2{font-size:clamp(2.6rem,6.6vw,4.8rem);font-weight:900;line-height:.93;max-width:16ch}
 .pagehead p{margin-top:20px;color:var(--forest-muted);font-size:1.1rem}
@@ -249,10 +264,11 @@ footer a{color:var(--forest-ink)}
 @media (prefers-reduced-motion:reduce){
   .view.on,.stage.swap > *,.msgs.swap .msg{animation:none}
   .ticker div{animation:none}
-  .bar i,.track .fill,.bag,.teaser,.btn{transition:none}
+  .bar i,.track .fill,.bag,.teaser,.btn,.gallery img{transition:none}
 }
 @media (max-width:900px){
-  .hero .wrap,.cols,.vision .grid,.addr{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.cols,.vision .grid,.addr,.gallery,.split{grid-template-columns:minmax(0,1fr)}
+  .pagehead.photo{padding:56px 0 50px}
   .hero .wrap{padding-top:44px;padding-bottom:56px}
   .teasers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .desks{grid-template-columns:minmax(0,1fr)}
@@ -268,6 +284,7 @@ footer a{color:var(--forest-ink)}
   body{font-size:16px}
   .wrap{padding:0 18px}
   .origins,.teasers{grid-template-columns:minmax(0,1fr)}
+  .gallery figure{height:280px}
   dl.facts div{grid-template-columns:minmax(0,1fr);gap:2px}
   nav{gap:2px 16px}
   .journey{padding:22px 16px}
@@ -353,6 +370,16 @@ footer a{color:var(--forest-ink)}
     </div>
   </section>
 
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="gallery">
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1576758597367-2840b9dc1a2b?auto=format&fit=crop&q=70&w=1400" alt="Ripe red coffee cherries on a branch among green leaves"><figcaption><b>Picked ripe</b><span>Raw coffee comes to us from the farmers through our aggregators.</span></figcaption></figure>
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1646757302781-9e7afc304165?auto=format&fit=crop&q=70&w=1400" alt="A coffee tree carrying green, unripe coffee fruit"><figcaption><b>Grown in the south</b><span>Karnataka, Kerala and Tamil Nadu.</span></figcaption></figure>
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1703646618632-5eeb27fc6734?auto=format&fit=crop&q=70&w=1400" alt="A pile of unroasted green coffee beans"><figcaption><b>Green coffee</b><span>Cured, verified, packed for export.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="vision">
     <div class="wrap">
       <div class="grid">
@@ -369,7 +396,7 @@ footer a{color:var(--forest-ink)}
 
 <!-- COMPANY -->
 <div class="view" data-view="company">
-  <div class="pagehead"><div class="wrap">
+  <div class="pagehead photo" style="--img:url('https://images.unsplash.com/photo-1646757302781-9e7afc304165?auto=format&fit=crop&q=70&w=1400')"><div class="wrap">
     <div class="tag">Company</div>
     <h2>A coffee house built on knowing the growing country.</h2>
     <p>Established in 2022 in Chikmagalur, on a promoter's record in green coffee exports that goes back to 1997.</p>
@@ -418,7 +445,7 @@ footer a{color:var(--forest-ink)}
 
 <!-- BUSINESS -->
 <div class="view" data-view="business">
-  <div class="pagehead"><div class="wrap">
+  <div class="pagehead photo" style="--img:url('https://images.unsplash.com/photo-1576758597367-2840b9dc1a2b?auto=format&fit=crop&q=70&w=1400')"><div class="wrap">
     <div class="tag">Business</div>
     <h2>Checked at every hand-over.</h2>
     <p>Follow a lot of coffee from the farmer to the truck. Use the numbered stops, the buttons, or your arrow keys.</p>
@@ -456,6 +483,15 @@ footer a{color:var(--forest-ink)}
         </div>
       </div>
 
+      <div class="split">
+        <div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1703646618632-5eeb27fc6734?auto=format&fit=crop&q=70&w=1400" alt="A pile of unroasted green coffee beans"></div>
+        <div class="txt">
+          <div class="tag">What leaves our curing works</div>
+          <h3>Green coffee, checked twice before it is packed.</h3>
+          <p>Quality is evaluated when the raw coffee arrives and verified again after bulking. Records, pictures and a retained sample back every shipment.</p>
+        </div>
+      </div>
+
       <div class="cols" style="margin-top:28px">
         <div class="offer">
           <h3>Our offer to buyers</h3>
@@ -480,7 +516,7 @@ footer a{color:var(--forest-ink)}
 
 <!-- TRACK RECORD -->
 <div class="view" data-view="track-record">
-  <div class="pagehead"><div class="wrap">
+  <div class="pagehead photo" style="--img:url('https://images.unsplash.com/photo-1703646618632-5eeb27fc6734?auto=format&fit=crop&q=70&w=1400')"><div class="wrap">
     <div class="tag">Past performance</div>
     <h2>In green coffee exports since 1997.</h2>
     <p>The coffee exports handled by our promoter, achieved through fair business practices and dedicated service to the buyer.</p>
@@ -558,7 +594,7 @@ footer a{color:var(--forest-ink)}
 
 <!-- CONTACT -->
 <div class="view" data-view="contact">
-  <div class="pagehead"><div class="wrap">
+  <div class="pagehead photo" style="--img:url('https://images.unsplash.com/photo-1571244007059-888ae90b5d85?auto=format&fit=crop&q=70&w=2000')"><div class="wrap">
     <div class="tag">Contact us</div>
     <h2>Buying or supplying coffee? Call the right desk.</h2>
   </div></div>
@@ -610,6 +646,7 @@ footer a{color:var(--forest-ink)}
   <div class="wrap">
     <span>&copy; 2026 V S Commodities, Chikmagalur, Karnataka</span>
     <span>Trade <a class="num" href="tel:+917259552136">+91 72595 52136</a> &middot; <a href="mailto:coffee.vsc@gmail.com">coffee.vsc@gmail.com</a></span>
+    <span class="credits">Photos: Tejj, Chalo Garcia, Ursula Castillo and wisnu dwi wibowo on <a href="https://unsplash.com">Unsplash</a>. Illustrative images.</span>
   </div>
 </footer>
 
@@ -794,6 +831,12 @@ footer a{color:var(--forest-ink)}
         navigator.clipboard.writeText(b.dataset.copy).then(function(){ done('Copied'); }, function(){ done('Select it'); });
       }catch(e){ done('Select it'); }
     });
+  });
+
+  document.querySelectorAll('.gallery img, .split img').forEach(function(im){
+    var drop = function(){ if(im.parentNode) im.parentNode.removeChild(im); };
+    im.addEventListener('error', drop);
+    if(im.complete && !im.naturalWidth && im.currentSrc) drop();
   });
 
   drawBars(); route(false); go(0);
