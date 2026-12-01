@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="V S Commodities">
+<path d="M60 110 C32 102 14 76 18 44 C44 52 59 76 60 110Z" fill="#1e5a3b"/>
+<path d="M60 110 C88 102 106 76 102 44 C76 52 61 76 60 110Z" fill="#1e5a3b"/>
+<g transform="rotate(18 60 38)"><ellipse cx="60" cy="38" rx="19" ry="27" fill="#b08d52"/>
+<path d="M60 14 C47 26 73 50 60 62" fill="none" stroke="#f6f8f0" stroke-width="5" stroke-linecap="round"/></g>
+</svg>
