@@ -156,11 +156,15 @@ section{padding:76px 0}
 .teaser:hover .go::after{transform:translateX(5px)}
 
 /* vision band */
-.vision{background:var(--accent);color:var(--accent-ink)}
-.vision .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 48px}
-.vision .tag{color:var(--accent-ink);opacity:.8;padding-top:18px}
-.vision ul{list-style:none;margin:0;padding:0}
-.vision li{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.08;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--accent-ink) 35%,transparent);text-wrap:balance}
+.vision{position:relative;background:linear-gradient(rgba(7,23,15,.9),rgba(9,30,19,.95)),url('images/green-coffee.jpg') center/cover no-repeat,var(--forest);color:var(--forest-ink);padding:84px 0 88px}
+.vision .tag{color:var(--leaf);margin-bottom:14px}
+.vision h2{max-width:17ch}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.vcard{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-top:4px solid var(--jute);padding:26px 26px 30px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,background .25s}
+.vcard:hover{transform:translateY(-6px);background:rgba(255,255,255,.09)}
+.vnum{font-family:var(--stencil);font-weight:700;font-size:3.4rem;line-height:1;color:var(--jute)}
+.vcard h3{font-size:1.9rem;font-weight:800;color:var(--leaf)}
+.vcard p{color:var(--forest-ink);opacity:.86;font-size:1.05rem}
 
 /* company */
 dl.facts{margin:0;border-top:2px solid var(--ink)}
@@ -266,10 +270,10 @@ footer a{color:var(--forest-ink)}
 @media (prefers-reduced-motion:reduce){
   .view.on,.stage.swap > *,.msgs.swap .msg{animation:none}
   .ticker div{animation:none}
-  .bar i,.track .fill,.bag,.teaser,.btn,.gallery img{transition:none}
+  .bar i,.track .fill,.bag,.teaser,.btn,.gallery img,.vcard{transition:none}
 }
 @media (max-width:900px){
-  .hero .wrap,.cols,.vision .grid,.addr,.gallery,.split{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.cols,.vgrid,.addr,.gallery,.split{grid-template-columns:minmax(0,1fr)}
   .pagehead.photo{padding:56px 0 50px}
   .hero .wrap{padding-top:44px;padding-bottom:56px}
   .teasers{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -280,7 +284,7 @@ footer a{color:var(--forest-ink)}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--rule)}
   section{padding:54px 0}
   header.site{position:static}
-  .vision .tag{padding-top:0}
+  .vision{padding:56px 0 60px}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -384,13 +388,12 @@ footer a{color:var(--forest-ink)}
 
   <section class="vision">
     <div class="wrap">
-      <div class="grid">
-        <div class="tag">Vision</div>
-        <ul>
-          <li>To be a good, consistent, reliable exporter from India.</li>
-          <li>To become the most dependable source for Indian coffee.</li>
-          <li>To create a brand image for the coffee among global buyers.</li>
-        </ul>
+      <div class="tag">Our vision</div>
+      <h2>What we are working towards.</h2>
+      <div class="vgrid">
+        <div class="vcard"><span class="vnum">01</span><h3>Reliable</h3><p>To be a good, consistent, reliable exporter from India.</p></div>
+        <div class="vcard"><span class="vnum">02</span><h3>Dependable</h3><p>To become the most dependable source for Indian coffee.</p></div>
+        <div class="vcard"><span class="vnum">03</span><h3>Recognised</h3><p>To create a brand image for the coffee among global buyers.</p></div>
       </div>
     </div>
   </section>
@@ -433,13 +436,12 @@ footer a{color:var(--forest-ink)}
   </section>
   <section class="vision">
     <div class="wrap">
-      <div class="grid">
-        <div class="tag">Vision</div>
-        <ul>
-          <li>To be a good, consistent, reliable exporter from India.</li>
-          <li>To become the most dependable source for Indian coffee.</li>
-          <li>To create a brand image for the coffee among global buyers.</li>
-        </ul>
+      <div class="tag">Our vision</div>
+      <h2>What we are working towards.</h2>
+      <div class="vgrid">
+        <div class="vcard"><span class="vnum">01</span><h3>Reliable</h3><p>To be a good, consistent, reliable exporter from India.</p></div>
+        <div class="vcard"><span class="vnum">02</span><h3>Dependable</h3><p>To become the most dependable source for Indian coffee.</p></div>
+        <div class="vcard"><span class="vnum">03</span><h3>Recognised</h3><p>To create a brand image for the coffee among global buyers.</p></div>
       </div>
     </div>
   </section>
